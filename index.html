@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lettres — Révision littérature française</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#0e0e0f;
+--surface:#161618;
+--surface-2:#1e1e21;
+--accent:#7c9fd4;
+--border:rgba(255,255,255,.07);
+--text:#e8e8e8;
+--muted:#666;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:Inter,sans-serif;background:var(--bg);color:#b0b0b0;line-height:1.7;overflow-x:hidden;}
+::selection{background:rgba(124,159,212,.3);color:#fff;}
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:#0e0e0f;}
+::-webkit-scrollbar-thumb{background:#2a2a2e;border-radius:3px;}
+.container{max-width:1100px;margin:auto;padding:0 24px;}
+section{padding:80px 0;opacity:0;transform:translateY(24px);transition:.6s ease;}
+section.show{opacity:1;transform:translateY(0);}
+h1,h2,h3,h4{font-weight:500;color:var(--text);}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;transition:.25s ease;}
+
+nav{position:sticky;top:0;z-index:1000;backdrop-filter:blur(14px);background:rgba(14,14,15,.88);border-bottom:.5px solid var(--border);}
+.nav-content{height:72px;display:flex;justify-content:space-between;align-items:center;}
+.logo{font-size:20px;font-weight:500;color:var(--text);letter-spacing:.02em;}
+.nav-links{display:flex;gap:28px;}
+.nav-links a{font-size:14px;color:#777;padding-bottom:3px;transition:.2s;}
+.nav-links a:hover{color:var(--accent);}
+.nav-links a.active{color:var(--accent);border-bottom:1.5px solid var(--accent);}
+.menu-btn{display:none;background:none;border:none;font-size:26px;color:var(--text);cursor:pointer;}
+
+.hero{padding:150px 0;text-align:center;opacity:1;transform:none;}
+.hero h1{font-size:48px;max-width:820px;margin:auto auto 22px;line-height:1.25;color:var(--text);}
+.hero p{color:#666;margin-bottom:36px;font-size:15px;}
+.hero-buttons{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+
+.primary{padding:13px 26px;background:var(--accent);color:#0e0e0f;border:none;border-radius:8px;font-size:14px;font-weight:500;}
+.primary:hover{box-shadow:0 0 22px rgba(124,159,212,.35);transform:translateY(-2px);}
+.secondary{padding:13px 26px;background:transparent;color:var(--text);border:.5px solid rgba(255,255,255,.15);border-radius:8px;font-size:14px;}
+.secondary:hover{background:rgba(255,255,255,.05);}
+
+.section-title{margin-bottom:10px;font-size:28px;}
+.section-sub{color:#555;font-size:14px;margin-bottom:36px;}
+
+.search{width:100%;margin:28px 0;padding:14px 16px;border-radius:8px;border:.5px solid rgba(255,255,255,.07);background:#161618;color:var(--text);outline:none;font-family:inherit;font-size:14px;transition:.25s;}
+.search::placeholder{color:#444;}
+.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,159,212,.08);}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+
+.card{background:var(--surface);border:.5px solid rgba(255,255,255,.07);border-radius:12px;padding:22px;transition:.25s;}
+.card:hover{transform:translateY(-4px);border-color:rgba(124,159,212,.35);background:#1e1e21;box-shadow:0 8px 28px rgba(0,0,0,.45);}
+.card h3{font-size:15px;margin-bottom:8px;color:var(--text);}
+.card .def{font-size:13px;color:#666;margin-bottom:14px;}
+.card .ex{border-left:2px solid var(--accent);padding-left:12px;font-style:italic;color:#7aa3d0;font-size:13px;}
+.card .ex2{border-left:2px solid rgba(124,159,212,.4);padding-left:12px;font-style:italic;color:#5a85b8;font-size:12px;margin-top:8px;}
+
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;margin-bottom:10px;font-weight:500;}
+
+.reg-card{background:var(--surface);border:.5px solid rgba(255,255,255,.07);border-radius:12px;padding:22px;transition:.25s;}
+.reg-card:hover{transform:translateY(-4px);background:#1e1e21;box-shadow:0 8px 28px rgba(0,0,0,.4);}
+.reg-card p{font-size:13px;color:#777;margin-bottom:6px;}
+.reg-card small{font-size:12px;color:#555;}
+
+.timeline{position:relative;margin-top:44px;}
+.timeline::before{content:"";position:absolute;left:50%;top:0;height:100%;width:1px;background:linear-gradient(to bottom,transparent,var(--accent) 5%,var(--accent) 95%,transparent);}
+.event{position:relative;width:50%;padding:20px 30px;}
+.event::after{content:"";width:13px;height:13px;border-radius:50%;background:var(--accent);position:absolute;top:28px;animation:pulse 2.5s infinite;}
+.left{left:0;text-align:right;}
+.left::after{right:-7px;}
+.right{left:50%;}
+.right::after{left:-7px;}
+.event h3{font-size:15px;margin-bottom:6px;}
+.event p{font-size:13px;color:#666;}
+@keyframes pulse{
+0%{box-shadow:0 0 0 0 rgba(124,159,212,.4);}
+70%{box-shadow:0 0 0 9px rgba(124,159,212,0);}
+100%{box-shadow:0 0 0 0 rgba(124,159,212,0);}
+}
+
+.warning-box{margin-top:44px;padding:18px 22px;border-left:3px solid #c4a84b;background:rgba(196,168,75,.06);color:#b89a3a;border-radius:0 8px 8px 0;font-size:14px;}
+
+/* ---- METHODE ---- */
+.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px;}
+.method-block{background:var(--surface);border:.5px solid rgba(255,255,255,.07);border-radius:12px;overflow:hidden;}
+.method-block-head{padding:18px 22px;background:#1a1a1c;border-bottom:.5px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:10px;}
+.method-block-head h3{font-size:15px;}
+.method-block-num{width:26px;height:26px;border-radius:50%;background:rgba(124,159,212,.15);color:var(--accent);font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.method-block-body{padding:20px 22px;}
+.method-block-body p{font-size:13px;color:#777;line-height:1.8;}
+.method-block-body ul{padding-left:18px;}
+.method-block-body li{font-size:13px;color:#777;margin-bottom:6px;}
+.method-block-body li strong{color:#aaa;font-weight:500;}
+
+.icpi{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:0;}
+.icpi-step{background:#1a1a1c;border-radius:8px;padding:16px;border:.5px solid rgba(255,255,255,.05);}
+.icpi-step .icpi-num{font-size:11px;color:var(--accent);font-weight:500;letter-spacing:.05em;margin-bottom:6px;}
+.icpi-step strong{display:block;font-size:14px;color:var(--text);font-weight:500;margin-bottom:4px;}
+.icpi-step p{font-size:12px;color:#666;}
+
+.genres-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.genre-block{background:#1a1a1c;border-radius:8px;padding:16px;border:.5px solid rgba(255,255,255,.05);}
+.genre-block h4{font-size:13px;color:var(--text);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.genre-tag{font-size:10px;padding:2px 8px;border-radius:999px;background:rgba(124,159,212,.12);color:var(--accent);}
+.genre-block ul{padding-left:16px;}
+.genre-block li{font-size:12px;color:#666;margin-bottom:4px;}
+
+.danger-box{padding:22px 26px;border-left:3px solid rgba(176,96,96,.6);background:rgba(176,96,96,.05);border-radius:0 8px 8px 0;}
+.danger-box h3{font-size:15px;color:#c08080;margin-bottom:14px;}
+.danger-box ul{padding-left:18px;}
+.danger-box li{font-size:13px;color:#8a6060;margin-bottom:8px;line-height:1.6;}
+
+.transition-box{background:var(--surface);border:.5px solid rgba(255,255,255,.07);border-radius:12px;padding:22px;margin-bottom:24px;}
+.transition-box h3{font-size:15px;margin-bottom:14px;}
+.t-item{margin-bottom:12px;}
+.t-item .t-label{font-size:11px;color:var(--accent);font-weight:500;letter-spacing:.05em;margin-bottom:4px;}
+.t-item p{font-size:13px;color:#666;font-style:italic;}
+
+/* ---- QUIZ ---- */
+.quiz{max-width:640px;margin:auto;text-align:center;}
+.quiz h2{margin-bottom:28px;}
+.quiz-card{margin:26px 0;padding:36px;background:var(--surface);border:.5px solid rgba(255,255,255,.07);border-radius:14px;min-height:200px;display:flex;flex-direction:column;justify-content:center;gap:14px;}
+.quiz-card h3{font-size:20px;color:var(--text);}
+.quiz-mode-tabs{display:flex;gap:10px;justify-content:center;margin-bottom:24px;}
+.tab{padding:9px 20px;border-radius:8px;border:.5px solid rgba(255,255,255,.1);background:transparent;color:#777;font-size:13px;cursor:pointer;transition:.2s;}
+.tab.active{background:rgba(124,159,212,.12);border-color:rgba(124,159,212,.3);color:var(--accent);}
+.quiz-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.score-bar{height:3px;background:rgba(255,255,255,.06);border-radius:2px;margin-bottom:28px;overflow:hidden;}
+.score-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .4s ease;}
+.answer-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;}
+.answer-btn{padding:12px;border-radius:8px;border:.5px solid rgba(255,255,255,.08);background:#1a1a1c;color:#b0b0b0;font-size:13px;cursor:pointer;transition:.2s;text-align:left;}
+.answer-btn:hover{background:#222;border-color:rgba(124,159,212,.3);}
+.answer-btn.correct{border-color:rgba(80,180,100,.5);background:rgba(80,180,100,.08);color:#68c87a;}
+.answer-btn.wrong{border-color:rgba(220,80,80,.5);background:rgba(220,80,80,.08);color:#e07070;}
+.fade{animation:fade .35s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+footer{padding:44px;background:#0a0a0b;text-align:center;color:#333;font-size:13px;}
+
+@media(max-width:900px){
+.method-grid{grid-template-columns:1fr;}
+.icpi{grid-template-columns:1fr 1fr;}
+.genres-grid{grid-template-columns:1fr;}
+}
+@media(max-width:700px){
+.menu-btn{display:block;}
+.nav-links{display:none;position:absolute;top:72px;left:0;width:100%;background:#111;padding:20px;flex-direction:column;border-bottom:.5px solid var(--border);}
+.nav-links.show{display:flex;}
+.timeline::before{left:20px;}
+.event{width:100%;left:0;padding-left:50px;text-align:left;}
+.left,.right{left:0;text-align:left;}
+.left::after,.right::after{left:13px;}
+.hero h1{font-size:34px;}
+.icpi{grid-template-columns:1fr;}
+.answer-options{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="container nav-content">
+<div class="logo">Lettres</div>
+<button class="menu-btn" aria-label="menu" onclick="toggleMenu()">☰</button>
+<div class="nav-links" id="menu">
+<a href="#figures">Figures</a>
+<a href="#registres">Registres</a>
+<a href="#mouvements">Mouvements</a>
+<a href="#methode">Méthode</a>
+<a href="#quiz">Quiz</a>
+</div>
+</div>
+</nav>
+
+<main>
+
+<section class="hero">
+<div class="container">
+<h1>"La littérature est la pensée faite langue."</h1>
+<p>Révise les figures de style, registres et mouvements littéraires pour le bac.</p>
+<div class="hero-buttons">
+<a href="#figures"><button class="primary">Commencer</button></a>
+<a href="#methode"><button class="secondary">Voir la méthode</button></a>
+</div>
+</div>
+</section>
+
+<!-- FIGURES DE STYLE -->
+<section id="figures">
+<div class="container">
+<h2 class="section-title">Figures de style</h2>
+<p class="section-sub">26 figures à maîtriser — cherche par nom ou définition.</p>
+<input class="search" id="search" placeholder="Rechercher une figure de style...">
+<div class="grid" id="figuresGrid">
+
+<div class="card">
+<h3>Comparaison</h3>
+<p class="def">Compare deux idées à l'aide d'un outil comparatif (comme, tel, ainsi que…)</p>
+<div class="ex">Il est fort comme un lion.</div>
+<div class="ex2">Son regard est clair comme l'eau d'une source.</div>
+</div>
+
+<div class="card">
+<h3>Métaphore</h3>
+<p class="def">Comparaison implicite, sans outil comparatif.</p>
+<div class="ex">Cet homme est un casse-pied.</div>
+<div class="ex2">La vie est un long fleuve tranquille.</div>
+</div>
+
+<div class="card">
+<h3>Antithèse</h3>
+<p class="def">Oppose deux idées contraires dans la même phrase pour créer un contraste fort.</p>
+<div class="ex">Je suis en vie, mais je pense à la mort.</div>
+<div class="ex2">Il était beau dans sa laideur.</div>
+</div>
+
+<div class="card">
+<h3>Antiphrase</h3>
+<p class="def">Dire le contraire de ce que l'on pense — forme d'ironie.</p>
+<div class="ex">Quelle brillante idée !</div>
+<div class="ex2">C'est vraiment très utile, ce retard.</div>
+</div>
+
+<div class="card">
+<h3>Hyperbole</h3>
+<p class="def">Exagération volontaire pour amplifier une idée ou une émotion.</p>
+<div class="ex">Je meurs de faim.</div>
+<div class="ex2">Il y avait des millions de personnes dans la rue.</div>
+</div>
+
+<div class="card">
+<h3>Oxymore</h3>
+<p class="def">Réunit deux mots de sens opposés dans le même groupe nominal.</p>
+<div class="ex">Elle est horriblement belle.</div>
+<div class="ex2">Une obscure clarté tombait des étoiles. (Corneille)</div>
+</div>
+
+<div class="card">
+<h3>Personnification</h3>
+<p class="def">Attribue des caractères humains à un objet, un animal ou une idée abstraite.</p>
+<div class="ex">Le vent hurlait dans les arbres.</div>
+<div class="ex2">La mort vint le chercher à l'aube.</div>
+</div>
+
+<div class="card">
+<h3>Métonymie</h3>
+<p class="def">Désigne une chose par un autre mot qui lui est étroitement lié (contenant/contenu, cause/effet…)</p>
+<div class="ex">La salle applaudit. (les gens dans la salle)</div>
+<div class="ex2">Boire un verre. (le contenu du verre)</div>
+</div>
+
+<div class="card">
+<h3>Anaphore</h3>
+<p class="def">Répétition d'un même mot ou groupe de mots en début de phrase ou de vers.</p>
+<div class="ex">Toujours aimer, toujours souffrir, toujours mourir.</div>
+<div class="ex2">Rome, l'unique objet de mon ressentiment ! Rome, à qui vient ton bras d'immoler mon amant !</div>
+</div>
+
+<div class="card">
+<h3>Allégorie</h3>
+<p class="def">Représente une idée abstraite par un symbole concret ou une image prolongée.</p>
+<div class="ex">La balance représente la justice.</div>
+<div class="ex2">La Faucheuse représente la mort.</div>
+</div>
+
+<div class="card">
+<h3>Euphémisme</h3>
+<p class="def">Atténue une réalité difficile ou choquante pour la rendre plus douce à entendre.</p>
+<div class="ex">Elle nous a quittés. (elle est morte)</div>
+<div class="ex2">Les personnes de petite taille. (les nains)</div>
+</div>
+
+<div class="card">
+<h3>Paronomase</h3>
+<p class="def">Rapproche deux mots aux sonorités proches mais de sens différents, créant un effet de double sens.</p>
+<div class="ex">Qui s'excuse s'accuse.</div>
+<div class="ex2">Les poètes ont pour eux les rimes, sinon les raisons.</div>
+</div>
+
+<div class="card">
+<h3>Zeugma</h3>
+<p class="def">Un seul verbe est mis en relation avec deux éléments de nature ou de sens différents.</p>
+<div class="ex">Il prit son chapeau et la porte.</div>
+<div class="ex2">Elle portait une robe bleue et toute la misère du monde.</div>
+</div>
+
+<div class="card">
+<h3>Chiasme</h3>
+<p class="def">Croisement de deux structures syntaxiques — inversion symétrique de deux éléments.</p>
+<div class="ex">Blanc bonnet, bonnet blanc.</div>
+<div class="ex2">Il faut manger pour vivre et non vivre pour manger.</div>
+</div>
+
+<div class="card">
+<h3>Périphrase</h3>
+<p class="def">Remplace un mot par une expression plus longue qui le désigne indirectement.</p>
+<div class="ex">La Ville lumière. (Paris)</div>
+<div class="ex2">Le roi des animaux. (le lion)</div>
+</div>
+
+<div class="card">
+<h3>Litote</h3>
+<p class="def">Atténuation d'une pensée — on dit moins pour faire entendre davantage.</p>
+<div class="ex">Ce n'est pas mauvais. (c'est très bon)</div>
+<div class="ex2">Va, je ne te hais point. (je t'aime) (Corneille)</div>
+</div>
+
+<div class="card">
+<h3>Accumulation</h3>
+<p class="def">Juxtaposition de plusieurs termes appartenant à la même classe grammaticale.</p>
+<div class="ex">Il court, saute, vole, bondit.</div>
+<div class="ex2">Des cris, des pleurs, des rires, du sang.</div>
+</div>
+
+<div class="card">
+<h3>Énumération</h3>
+<p class="def">Liste de plusieurs éléments, souvent séparés par des virgules ou des coordonnants.</p>
+<div class="ex">Pain, beurre, lait, farine.</div>
+<div class="ex2">Il avait visité Paris, Rome, Madrid et Lisbonne.</div>
+</div>
+
+<div class="card">
+<h3>Gradation</h3>
+<p class="def">Liste dont l'intensité augmente (ou diminue) progressivement.</p>
+<div class="ex">Je marche, je cours, je vole.</div>
+<div class="ex2">Un souffle, une ombre, un rien… la mort.</div>
+</div>
+
+<div class="card">
+<h3>Épiphore</h3>
+<p class="def">Répétition d'un même mot ou groupe de mots en fin de phrase ou de vers.</p>
+<div class="ex">Je veux vivre pour toi. Je veux mourir pour toi.</div>
+<div class="ex2">Partout la misère, partout la honte, partout la guerre.</div>
+</div>
+
+<div class="card">
+<h3>Paradoxe</h3>
+<p class="def">Association de deux idées apparemment contradictoires qui révèle une vérité profonde.</p>
+<div class="ex">Paris est petit, et c'est sa vraie grandeur.</div>
+<div class="ex2">Plus on est de fous, moins on rit.</div>
+</div>
+
+<div class="card">
+<h3>Synecdoque</h3>
+<p class="def">Emploi d'un mot dans un sens plus large ou plus restreint que son sens habituel (partie/tout).</p>
+<div class="ex">Il nous manquait des bras. (des hommes)</div>
+<div class="ex2">Il n'a pas osé mettre le nez dehors. (sortir)</div>
+</div>
+
+<div class="card">
+<h3>Antonomase</h3>
+<p class="def">Utiliser un nom propre comme nom commun, ou un nom commun à la place d'un nom propre.</p>
+<div class="ex">Un Don Juan. (un séducteur)</div>
+<div class="ex2">L'Empereur des Français. (Napoléon)</div>
+</div>
+
+<div class="card">
+<h3>Ellipse</h3>
+<p class="def">Suppression d'un ou plusieurs mots sans modifier le sens, pour créer un effet de rapidité ou d'émotion.</p>
+<div class="ex">Pas toi, pas tout de suite.</div>
+<div class="ex2">Partir, c'est mourir un peu.</div>
+</div>
+
+<div class="card">
+<h3>Anacoluthe</h3>
+<p class="def">Rupture dans la construction syntaxique d'une phrase, qui brise la logique attendue.</p>
+<div class="ex">Le nez de Cléopâtre : s'il eût été plus court, toute la face de la terre aurait changé.</div>
+<div class="ex2">Moi, ce qui m'étonne, c'est les gens qui ne comprennent rien.</div>
+</div>
+
+<div class="card">
+<h3>Prétérition</h3>
+<p class="def">Prétendre ne pas vouloir parler de quelque chose… pour finalement en parler.</p>
+<div class="ex">Je ne vous ferai pas l'affront de vous rappeler que vous n'êtes pas invité à cette soirée.</div>
+<div class="ex2">Pour ne pas le nommer, monsieur Leblanc était le seul en désaccord.</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- REGISTRES -->
+<section id="registres">
+<div class="container">
+<h2 class="section-title">Registres littéraires</h2>
+<p class="section-sub">Le registre définit l'effet produit sur le lecteur — ton et atmosphère d'un texte.</p>
+<div class="grid">
+
+<div class="reg-card">
+<span class="badge" style="background:rgba(100,160,255,.12);color:#7aaeff;">Comique</span>
+<p>Provoque le rire grâce à l'absurde, aux jeux de mots ou à des situations inattendues.</p>
+<small>Effet : divertir, dédramatiser.</small>
+</div>
+
+<div class="reg-card">
+<span class="badge" style="background:rgba(220,80,80,.12);color:#e07070;">Tragique</span>
+<p>Montre un personnage écrasé par un destin inévitable — souvent la mort ou l'échec absolu.</p>
+<small>Effet : terreur, pitié, fatalité.</small>
+</div>
+
+<div class="reg-card">
+<span class="badge" style="background:rgba(220,160,60,.12);color:#d4a84b;">Pathétique</span>
+<p>Cherche à émouvoir en inspirant la pitié et la compassion face à la souffrance d'un personnage.</p>
+<small>Effet : attendrissement, larmes.</small>
+</div>
+
+<div class="reg-card">
+<span class="badge" style="background:rgba(120,100,220,.12);color:#9b88e0;">Épique</span>
+<p>Amplifie les actions et les personnages pour les rendre grandioses et impressionnants.</p>
+<small>Effet : admiration, souffle héroïque.</small>
+</div>
+
+<div class="reg-card">
+<span class="badge" style="background:rgba(200,100,180,.12);color:#d47ec4;">Lyrique</span>
+<p>Exprime les sentiments personnels et intimes : l'amour, la mélancolie, la nostalgie.</p>
+<small>Effet : émotion, identification.</small>
+</div>
+
+<div class="reg-card">
+<span class="badge" style="background:rgba(80,180,100,.12);color:#68c87a;">Satirique</span>
+<p>Critique et se moque des défauts, travers ou injustices pour les dénoncer.</p>
+<small>Effet : rire grinçant, dénonciation.</small>
+</div>
+
+<div class="reg-card">
+<span class="badge" style="background:rgba(160,160,160,.1);color:#999;">Ironique</span>
+<p>Dit le contraire de ce que l'on pense pour faire comprendre une critique en sous-entendu.</p>
+<small>Effet : distanciation, critique implicite.</small>
+</div>
+
+<div class="reg-card">
+<span class="badge" style="background:rgba(220,130,60,.12);color:#d4895a;">Polémique</span>
+<p>Attaque violemment une idée ou un adversaire pour défendre sa propre position.</p>
+<small>Effet : provoquer, convaincre par le conflit.</small>
+</div>
+
+<div class="reg-card">
+<span class="badge" style="background:rgba(60,180,220,.12);color:#55bcd4;">Fantastique</span>
+<p>Installe le doute entre ce qui est réel et ce qui est surnaturel — l'inexpliqué envahit le quotidien.</p>
+<small>Effet : inquiétude, étrangeté.</small>
+</div>
+
+<div class="reg-card">
+<span class="badge" style="background:rgba(180,180,80,.12);color:#baba55;">Didactique</span>
+<p>Cherche à instruire, à transmettre un savoir ou une leçon de manière claire et accessible.</p>
+<small>Effet : éducation, transmission.</small>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- MOUVEMENTS -->
+<section id="mouvements">
+<div class="container">
+<h2 class="section-title">Mouvements littéraires</h2>
+<p class="section-sub">10 mouvements du XVIe au XXe siècle — à utiliser en accroche.</p>
+<div class="timeline">
+
+<div class="event left">
+<h3>XVIe — Humanisme</h3>
+<p>Place l'être humain et son savoir au centre de tout, avec la redécouverte des textes antiques grecs et latins.</p>
+</div>
+
+<div class="event right">
+<h3>XVIe — Pléiade</h3>
+<p>Groupe de poètes (dont Ronsard et Du Bellay) qui veulent enrichir et anoblir la langue française pour la hisser au niveau du latin et du grec.</p>
+</div>
+
+<div class="event left">
+<h3>XVIIe — Baroque</h3>
+<p>Fasciné par le mouvement, l'instabilité et l'illusion : tout change, tout est fragile, la réalité est trompeuse.</p>
+</div>
+
+<div class="event right">
+<h3>XVIIe — Classicisme</h3>
+<p>Recherche d'équilibre, de mesure et de raison avec des règles strictes. L'art doit plaire et instruire.</p>
+</div>
+
+<div class="event left">
+<h3>XVIIIe — Les Lumières</h3>
+<p>Combat l'ignorance et l'injustice par la raison, le savoir et l'esprit critique. Voltaire, Rousseau, Montesquieu.</p>
+</div>
+
+<div class="event right">
+<h3>XIXe (1ère moitié) — Romantisme</h3>
+<p>Parle des émotions, de la nature et du moi. Le sentiment prime sur la raison. Hugo, Lamartine, Musset.</p>
+</div>
+
+<div class="event left">
+<h3>XIXe (milieu) — Réalisme</h3>
+<p>Volonté de décrire la réalité telle qu'elle est, même si elle est laide. Balzac, Stendhal, Flaubert.</p>
+</div>
+
+<div class="event right">
+<h3>XIXe (2e moitié) — Naturalisme</h3>
+<p>Les auteurs étudient l'être humain comme des scientifiques, en analysant l'hérédité et les milieux sociaux. Zola.</p>
+</div>
+
+<div class="event left">
+<h3>XIXe (fin) — Symbolisme</h3>
+<p>Parle du mystère et de l'invisible en utilisant la musicalité des mots et les symboles. Baudelaire, Verlaine, Rimbaud.</p>
+</div>
+
+<div class="event right">
+<h3>XXe — Surréalisme</h3>
+<p>S'oppose à la logique rationnelle : l'imagination et l'inconscient guident l'écriture. Breton, Éluard, Aragon.</p>
+</div>
+
+</div>
+
+<div class="warning-box">
+⚠ Attention : la date ne suffit pas à identifier un mouvement. Un auteur du XVIIe siècle peut être baroque ou classique — c'est le style qui compte, pas la date.
+</div>
+
+</div>
+</section>
+
+<!-- METHODE -->
+<section id="methode">
+<div class="container">
+<h2 class="section-title">Méthode de l'analyse linéaire</h2>
+<p class="section-sub">Structure, étapes et conseils pour construire une analyse solide.</p>
+
+<!-- BROUILLON -->
+<div class="method-block" style="margin-bottom:24px;">
+<div class="method-block-head">
+<div class="method-block-num">0</div>
+<h3>Avant de commencer — le brouillon</h3>
+</div>
+<div class="method-block-body">
+<ul>
+<li>Lecture de <strong>compréhension</strong> globale du texte.</li>
+<li>Lecture d'<strong>analyse</strong> : identifier tous les procédés (registres, figures de style, temps verbaux, champs lexicaux…)</li>
+<li>Dresser une <strong>liste de tout ce qui a été trouvé</strong>.</li>
+<li><strong>Regrouper</strong> les éléments par thème (ex : tout ce qui parle de la violence ensemble).</li>
+<li><strong>Séparer en sous-parties</strong> ce qui a été trouvé.</li>
+<li>Trouver un <strong>titre de parties</strong> et une <strong>problématique</strong>.</li>
+</ul>
+</div>
+</div>
+
+<!-- INTRODUCTION -->
+<div class="method-block" style="margin-bottom:24px;">
+<div class="method-block-head">
+<div class="method-block-num">1</div>
+<h3>Introduction</h3>
+</div>
+<div class="method-block-body">
+<ul>
+<li><strong>Accroche :</strong> partir d'un genre, d'un registre ou d'un mouvement — partir du large pour arriver vers le texte. La transition peut se faire avec "Cet élément est très bien repris par [auteur] dans [œuvre]."</li>
+<li><strong>Auteur / Œuvre :</strong> présenter brièvement l'auteur puis l'œuvre.</li>
+<li><strong>Résumé et enjeux :</strong> résumer le passage et montrer les deux grandes idées qui structureront l'analyse (relier avec : cependant, toutefois…)</li>
+<li><strong>Problématique :</strong> "C'est pourquoi nous allons nous demander <em>comment, à travers ce texte, l'auteur arrive-t-il à…</em>"</li>
+<li><strong>Annonce de plan</strong> (ne jamais utiliser le mot "partie") : "Nous allons traiter ce sujet selon… mouvements : …"</li>
+</ul>
+</div>
+</div>
+
+<!-- DEVELOPPEMENT -->
+<div class="method-block" style="margin-bottom:24px;">
+<div class="method-block-head">
+<div class="method-block-num">2</div>
+<h3>Développement — méthode ICPI</h3>
+</div>
+<div class="method-block-body">
+<p style="margin-bottom:16px;">Pour chaque procédé relevé, suivre ce schéma :</p>
+<div class="icpi">
+<div class="icpi-step">
+<div class="icpi-num">I — IDÉE</div>
+<strong>Sujet à expliquer</strong>
+<p>Ce que tu vas démontrer dans ce paragraphe.</p>
+</div>
+<div class="icpi-step">
+<div class="icpi-num">C — CITATION</div>
+<strong>Appui sur le texte</strong>
+<p>Preuve tirée directement du texte, entre guillemets.</p>
+</div>
+<div class="icpi-step">
+<div class="icpi-num">P — PROCÉDÉ</div>
+<strong>Figure ou registre</strong>
+<p>Nommer et identifier précisément le procédé utilisé.</p>
+</div>
+<div class="icpi-step">
+<div class="icpi-num">I — INTERPRÉTATION</div>
+<strong>Effet produit</strong>
+<p>Expliquer l'effet de ce procédé sur le lecteur. C'est l'étape la plus importante.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- TRANSITIONS -->
+<div class="transition-box">
+<h3>Transitions</h3>
+<div class="t-item">
+<div class="t-label">DEUX IDÉES DANS LE MÊME SENS</div>
+<p>"Cette première idée n'est pas suffisante pour montrer que… car…"</p>
+</div>
+<div class="t-item">
+<div class="t-label">DEUX IDÉES EN OPPOSITION</div>
+<p>"Cependant, cette première idée ne semble pas suffisante pour… car…"</p>
+</div>
+<p style="font-size:13px;color:#555;margin-top:14px;">Varier les connecteurs logiques : cependant, toutefois, néanmoins, en outre, de plus, par ailleurs, ainsi, en effet…</p>
+</div>
+
+<!-- GENRES -->
+<div class="method-block" style="margin-bottom:24px;">
+<div class="method-block-head">
+<div class="method-block-num">3</div>
+<h3>Adapter la problématique selon le genre</h3>
+</div>
+<div class="method-block-body">
+<div class="genres-grid">
+<div class="genre-block">
+<h4>Littérature d'idée <span class="genre-tag">Essai · Discours</span></h4>
+<ul>
+<li>L'auteur défend une idée — se demander <em>comment</em> il convainc ou persuade.</li>
+<li>Ex : "Comment l'auteur arrive-t-il à nous persuader que… est le meilleur… pour… ?"</li>
+<li>Identifier l'idée principale défendue, puis les moyens rhétoriques utilisés.</li>
+</ul>
+</div>
+<div class="genre-block">
+<h4>Théâtre <span class="genre-tag">Scène · Dialogue</span></h4>
+<ul>
+<li>L'auteur <em>met en scène</em> quelque chose.</li>
+<li>Ex : "Comment l'auteur met-il en scène [le conflit / la séduction / le pouvoir] ?"</li>
+<li>S'interroger aussi sur les relations entre personnages, les registres utilisés et leur effet.</li>
+</ul>
+</div>
+<div class="genre-block">
+<h4>Poésie <span class="genre-tag">Vers · Prose poétique</span></h4>
+<ul>
+<li>Texte descriptif : en quoi la description devient-elle plus profonde ?</li>
+<li>Texte émotionnel : comment les procédés transmettent-ils une émotion ?</li>
+<li>Poème obscur : en quoi les choix novateurs proposent-ils une nouvelle vision ?</li>
+</ul>
+</div>
+<div class="genre-block">
+<h4>Roman <span class="genre-tag">Récit · Narration</span></h4>
+<ul>
+<li>Organisation du passage (paragraphes, ponctuation, longueur des phrases).</li>
+<li>Cadre spatio-temporel : où ? quand ? quel ordre ? quel rythme ?</li>
+<li>Temps verbaux : imparfait (description), passé simple (action), présent de narration, présent de vérité générale.</li>
+<li>Personnages : noms, portraits, paroles rapportées, émotions, pensées.</li>
+<li>Point de vue : interne, externe, omniscient.</li>
+<li>Discours : direct, indirect, indirect libre.</li>
+<li>Enjeux implicites : champs lexicaux, figures de style, marques du narrateur.</li>
+<li>Dénotation (sens neutre) vs connotation (sens chargé : ex. "foyer" = chaleur, famille).</li>
+<li style="color:#b06060;">⚠ Ne jamais raconter l'histoire.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+
+<!-- À NE PAS FAIRE -->
+<div class="danger-box">
+<h3>À ne pas faire</h3>
+<ul>
+<li>Ne pas <strong>raconter l'histoire</strong> — analyser les procédés, pas le résumé.</li>
+<li>Ne pas <strong>confondre date et mouvement</strong> — un auteur du XVIIe peut être baroque ou classique.</li>
+<li>Ne jamais <strong>oublier l'interprétation</strong> après la citation et le procédé — c'est le cœur de l'analyse.</li>
+<li>Ne pas utiliser le mot <strong>"partie"</strong> dans l'annonce du plan.</li>
+<li>Ne pas multiplier les citations sans les analyser.</li>
+</ul>
+</div>
+
+</div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+<div class="container">
+<div class="quiz">
+<h2>Quiz express</h2>
+<p style="color:#555;font-size:14px;margin-bottom:24px;">Teste tes connaissances sur les figures de style, les registres et les mouvements.</p>
+
+<div class="quiz-mode-tabs">
+<button class="tab active" onclick="setMode('def')" id="tab-def">Trouve la figure</button>
+<button class="tab" onclick="setMode('ex')" id="tab-ex">Identifie l'exemple</button>
+<button class="tab" onclick="setMode('reg')" id="tab-reg">Registre ou mouvement</button>
+</div>
+
+<div class="score-bar"><div class="score-fill" id="scoreFill" style="width:0%"></div></div>
+
+<div class="quiz-card" id="quizCard">
+<h3 id="quizTitle">Appuie sur "Nouvelle question" pour commencer.</h3>
+<p id="quizPrompt" style="color:#666;font-size:14px;"></p>
+<div class="answer-options" id="answerOptions"></div>
+<p id="quizFeedback" style="font-size:13px;margin-top:10px;"></p>
+</div>
+
+<div class="quiz-btns">
+<button class="primary" onclick="drawCard()">Nouvelle question</button>
+</div>
+
+<p id="quizScore" style="margin-top:20px;font-size:13px;color:#555;"></p>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>Outil de révision — Littérature française</footer>
+
+<script>
+function toggleMenu(){
+document.getElementById("menu").classList.toggle("show");
+}
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show");});
+},{threshold:.1});
+document.querySelectorAll("section:not(.hero)").forEach(s=>observer.observe(s));
+
+document.getElementById("search").addEventListener("keyup",function(){
+const v=this.value.toLowerCase();
+document.querySelectorAll("#figuresGrid .card").forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(v)?"block":"none";
+});
+});
+
+const figures=[
+{n:"Comparaison",d:"Compare deux idées avec un outil de comparaison (comme, tel…)",e:"Il est doux comme un agneau."},
+{n:"Métaphore",d:"Comparaison implicite sans outil comparatif.",e:"Sa voix est du miel."},
+{n:"Antithèse",d:"Oppose deux idées contraires dans la même phrase.",e:"Je vis, mais en mourant je pleure."},
+{n:"Antiphrase",d:"Dire le contraire de ce que l'on pense — ironie.",e:"C'est vraiment brillant, ce retard !"},
+{n:"Hyperbole",d:"Exagération volontaire pour amplifier une idée.",e:"J'ai attendu une éternité."},
+{n:"Oxymore",d:"Deux mots de sens opposés dans le même groupe.",e:"Un silence assourdissant."},
+{n:"Personnification",d:"Attributs humains donnés à un objet ou une idée.",e:"La mer gronde et se plaint."},
+{n:"Métonymie",d:"Désigner une chose par un terme qui lui est lié.",e:"Boire un verre."},
+{n:"Anaphore",d:"Répétition en début de phrase ou de vers.",e:"Toujours pleurer, toujours souffrir."},
+{n:"Allégorie",d:"Représenter une idée abstraite par un symbole concret.",e:"Cupidon représente l'amour."},
+{n:"Euphémisme",d:"Atténuer une réalité difficile.",e:"Il a rejoint un monde meilleur."},
+{n:"Paronomase",d:"Rapprochement de mots aux sonorités proches.",e:"Qui vivra verra."},
+{n:"Zeugma",d:"Un verbe pour deux compléments de nature différente.",e:"Elle prit la porte et son courage."},
+{n:"Chiasme",d:"Inversion symétrique de deux éléments.",e:"Il faut manger pour vivre, non vivre pour manger."},
+{n:"Périphrase",d:"Expression longue pour désigner un mot.",e:"Le roi des animaux. (le lion)"},
+{n:"Litote",d:"Dire moins pour faire entendre davantage.",e:"Va, je ne te hais point."},
+{n:"Gradation",d:"Liste dont l'intensité croît progressivement.",e:"Un souffle, un rien, la mort."},
+{n:"Épiphore",d:"Répétition en fin de phrase ou de vers.",e:"Je pleure pour toi. Je vis pour toi."},
+{n:"Paradoxe",d:"Association de deux idées contradictoires révélant une vérité.",e:"Plus on est de fous, moins on rit."},
+{n:"Ellipse",d:"Suppression de mots sans modifier le sens.",e:"Partir, c'est mourir un peu."},
+{n:"Prétérition",d:"Prétendre ne pas parler de quelque chose pour en parler quand même.",e:"Je ne mentionnerai pas votre absence répétée…"},
+{n:"Anacoluthe",d:"Rupture dans la construction syntaxique d'une phrase.",e:"Moi, les épinards, je déteste ça."},
+{n:"Accumulation",d:"Juxtaposition de termes de même classe grammaticale.",e:"Cris, pleurs, larmes, sang."},
+{n:"Énumération",d:"Liste de plusieurs éléments.",e:"Il aimait le café, les livres, la pluie et le silence."},
+{n:"Synecdoque",d:"Prendre la partie pour le tout ou inversement.",e:"Il n'y avait pas une âme dehors."},
+{n:"Antonomase",d:"Nom propre devenu commun ou inversement.",e:"Un Harpagon. (un avare)"}
+];
+
+const registres=[
+{n:"Registre comique",d:"Provoque le rire grâce à l'absurde, aux jeux de mots ou aux situations inattendues.",e:"«Il porta son chapeau sur la tête et sa femme sous le bras.»"},
+{n:"Registre tragique",d:"Montre un personnage écrasé par un destin inévitable.",e:"«Je suis la plaie et le couteau !» (Baudelaire)"},
+{n:"Registre pathétique",d:"Cherche à émouvoir et à inspirer la compassion.",e:"Description d'un enfant mourant dans Les Misérables."},
+{n:"Registre épique",d:"Amplifie les actions pour les rendre grandioses.",e:"«Des cohortes sans nombre s'avançaient, couvrant l'horizon.»"},
+{n:"Registre lyrique",d:"Exprime les sentiments personnels et intimes.",e:"«Ô temps ! suspends ton vol…» (Lamartine)"},
+{n:"Registre satirique",d:"Critique et se moque pour dénoncer.",e:"Les Lettres persanes de Montesquieu."},
+{n:"Registre ironique",d:"Dit le contraire de ce que l'on pense pour critiquer.",e:"«Quel délicieux discours il nous a tenu là !»"},
+{n:"Registre didactique",d:"Transmet un savoir ou une leçon de manière claire.",e:"Les Fables de La Fontaine."},
+{n:"Registre fantastique",d:"Installe le doute entre réel et surnaturel.",e:"La Main de Maupassant."},
+{n:"Registre polémique",d:"Attaque violemment une idée pour défendre la sienne.",e:"J'accuse de Zola."}
+];
+
+const mouvements=[
+{n:"Humanisme",d:"XVIe siècle — place l'être humain et son savoir au centre, redécouvre les textes antiques.",e:"Rabelais, Montaigne."},
+{n:"Pléiade",d:"XVIe siècle — groupe de poètes voulant enrichir la langue française pour la hisser au niveau du latin.",e:"Ronsard, Du Bellay."},
+{n:"Baroque",d:"XVIIe siècle — fasciné par le mouvement, l'instabilité et l'illusion.",e:"Agrippa d'Aubigné."},
+{n:"Classicisme",d:"XVIIe siècle — recherche d'équilibre, de mesure et de raison, règles strictes.",e:"Molière, Racine, La Fontaine."},
+{n:"Les Lumières",d:"XVIIIe siècle — combat l'ignorance par la raison et l'esprit critique.",e:"Voltaire, Rousseau, Montesquieu."},
+{n:"Romantisme",d:"Début XIXe — valorise les émotions, la nature et le moi.",e:"Hugo, Lamartine, Musset."},
+{n:"Réalisme",d:"Milieu XIXe — décrit la réalité telle qu'elle est, sans l'embellir.",e:"Balzac, Flaubert, Stendhal."},
+{n:"Naturalisme",d:"2e moitié XIXe — étudie l'homme comme un scientifique (hérédité, milieu social).",e:"Zola."},
+{n:"Symbolisme",d:"Fin XIXe — parle du mystère et de l'invisible par la musicalité des mots.",e:"Baudelaire, Verlaine, Rimbaud."},
+{n:"Surréalisme",d:"XXe siècle — libère l'imagination et l'inconscient contre la logique.",e:"Breton, Éluard, Aragon."}
+];
+
+let mode="def";
+let score=0;
+let total=0;
+let answered=false;
+
+function setMode(m){
+mode=m;
+document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+document.getElementById("tab-"+m).classList.add("active");
+score=0;total=0;
+document.getElementById("quizScore").textContent="";
+document.getElementById("scoreFill").style.width="0%";
+drawCard();
+}
+
+function drawCard(){
+answered=false;
+let pool=mode==="def"?figures:mode==="ex"?figures:registres.concat(mouvements);
+const correct=pool[Math.floor(Math.random()*pool.length)];
+const wrongs=pool.filter(x=>x.n!==correct.n).sort(()=>Math.random()-.5).slice(0,3);
+const options=[correct,...wrongs].sort(()=>Math.random()-.5);
+
+document.getElementById("quizFeedback").textContent="";
+
+if(mode==="def"){
+document.getElementById("quizTitle").textContent=correct.d;
+document.getElementById("quizPrompt").textContent="Quelle figure de style est décrite ?";
+}else if(mode==="ex"){
+document.getElementById("quizTitle").innerHTML="<em>"+correct.e+"</em>";
+document.getElementById("quizPrompt").textContent="Identifie la figure de style de cet exemple.";
+}else{
+document.getElementById("quizTitle").textContent=correct.d;
+document.getElementById("quizPrompt").textContent="Quel registre ou mouvement correspond à cette définition ?";
+}
+
+const container=document.getElementById("answerOptions");
+container.innerHTML="";
+options.forEach(opt=>{
+const btn=document.createElement("button");
+btn.className="answer-btn";
+btn.textContent=opt.n;
+btn.onclick=()=>{
+if(answered)return;
+answered=true;
+total++;
+if(opt.n===correct.n){
+btn.classList.add("correct");
+score++;
+document.getElementById("quizFeedback").style.color="#68c87a";
+document.getElementById("quizFeedback").textContent="✓ Bonne réponse !";
+}else{
+btn.classList.add("wrong");
+document.getElementById("quizFeedback").style.color="#e07070";
+document.getElementById("quizFeedback").textContent="✗ C'était : "+correct.n;
+container.querySelectorAll(".answer-btn").forEach(b=>{if(b.textContent===correct.n)b.classList.add("correct");});
+}
+const pct=total>0?Math.round((score/total)*100):0;
+document.getElementById("scoreFill").style.width=pct+"%";
+document.getElementById("quizScore").textContent="Score : "+score+" / "+total+" ("+pct+"%)";
+};
+container.appendChild(btn);
+});
+
+document.getElementById("quizCard").classList.remove("fade");
+void document.getElementById("quizCard").offsetWidth;
+document.getElementById("quizCard").classList.add("fade");
+}
+
+drawCard();
+</script>
+</body>
+</html>
